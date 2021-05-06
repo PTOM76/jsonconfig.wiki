@@ -1,4 +1,5 @@
 # 使用例
+もっといい書き方はあるんですが、適当に書かせていただきました。すみません
 ```java
 import java.io.File;
 import java.io.FileNotFoundException;
@@ -14,7 +15,7 @@ public class Plugin extends JavaPlugin {
 
     FileConfiguration config;
 
-    // get plugins/(〇〇〇)/
+    // plugins/(〇〇〇)/を取得
     File pluginFolder = getDataFolder();
     JsonConfiguration jsonConfig;
 
@@ -27,7 +28,7 @@ public class Plugin extends JavaPlugin {
 
         config = new YamlConfiguration();
         if(new File(pluginFolder, "config.json").exists()){
-            // load config.json & get config
+            // config.jsonを読み込んでconfigを取得
             config = jsonConfig.getJsonConfig();
         }else{
             config.set("abc", "123");
@@ -39,14 +40,14 @@ public class Plugin extends JavaPlugin {
 
         jsonConfig.setJsonConfig(config);
 
-	// Save to config.yml
+	// config.ymlの保存
         try {
             config.save(new File(pluginFolder, "config.yml"));
         } catch (IOException e) {
             e.printStackTrace();
         }
 
-        // Save to config.json
+        // config.jsonの保存
         jsonConfig.saveJsonConfig();
     }
 
